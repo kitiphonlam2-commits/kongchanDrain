@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DrainEst 2569 Pro v22 — โปรแกรมประมาณราคาและแบบก่อสร้าง CAD A3 เฉพาะงานรางระบายน้ำ ค.ส.ล. (หลักเกณฑ์ 2569)</title>
+<title>DrainEst 2569 Pro v25 — โปรแกรมประมาณราคาและแบบก่อสร้าง CAD A3 เฉพาะงานรางระบายน้ำ ค.ส.ล. (หลักเกณฑ์ 2569)</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2966,7 +2966,6 @@
 
   /* ==================== DrainEst 2569 Pro (Drainage-Only Streamline) ==================== */
   .drain-only-hide,
-  #lockOverlay,
   .road-selector,
   #struct-concrete,
   #struct-asphalt,
@@ -3647,7 +3646,7 @@
   <!-- LEFT HYDRAULIC NAVIGATION RAIL -->
   <aside id="appSidebar" class="hydro-sidebar no-print">
     <div class="hydro-brand">
-      <div class="hydro-emblem" title="DrainEst 2569 Pro v22 — Hydro-Studio">
+      <div class="hydro-emblem" title="DrainEst 2569 Pro v25 — Hydro-Studio">
         <svg viewBox="0 0 42 42" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
           <path d="M5,8 L12,8 L12,28 L30,28 L30,8 L37,8 L37,35 L5,35 Z" fill="#041926" opacity="0.92"/>
           <rect x="9" y="4" width="24" height="4.5" rx="1.5" fill="#e0f2fe"/>
@@ -3657,7 +3656,7 @@
       </div>
       <div class="hydro-brand-meta">
         <div class="hydro-brand-name">DrainEst 2569</div>
-        <div class="hydro-brand-tag">Hydro-Studio · Pro v22</div>
+        <div class="hydro-brand-tag">Hydro-Studio · Pro v25</div>
       </div>
     </div>
 
@@ -3946,7 +3945,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>drain_est_2569_pro-v22.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>drain_est_2569_pro-v25.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>drain-est-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -4446,18 +4445,19 @@
 
     
     
-    <!-- 3E-PRE. EXISTING CONCRETE ROAD DEMOLITION (งานรื้อถนนคอนกรีตเดิม — ใช้ได้กับทุกประเภทถนน) -->
-    <details class="clean-collapse drain-only-hide" style="border-left-color:#dc2626;">
+    <!-- 3E-PRE. EXISTING CONCRETE & ASPHALT ROAD DEMOLITION (งานรื้อถนนคอนกรีตและถนนลาดยางเดิม) -->
+    <details class="clean-collapse" style="border-left-color:#dc2626;">
       <summary>
-        <span>🔨 งานรื้อถนนคอนกรีตเดิม (สกัด / รื้อถอนผิวทาง คสล. เดิม · บัญชีค่าแรง ว 809 ข้อ 2.9 / เครื่องจักร)</span>
+        <span>🔨 งานรื้อถนนคอนกรีตเดิม และงานรื้อถนนลาดยางเดิม (สกัด / รื้อถอนผิวทางเดิมตามแนวราง · ว 809 / เกณฑ์ 2569)</span>
         <span class="sum-hint" id="demoConcSumHint">ไม่รื้อ (0.00 ตร.ม.) ▾</span>
       </summary>
       <div class="collapse-body">
+        <div style="font-weight:700;color:#991b1b;margin-bottom:8px;">1) งานรื้อถนนคอนกรีตเดิม (สกัด / รื้อถอนผิวทาง ค.ส.ล. เดิม · บัญชีค่าแรง ว 809 ข้อ 2.9 / เครื่องจักร)</div>
         <div class="grid-4">
           <div class="field">
             <label style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <span>พื้นที่รื้อถนนคอนกรีตเดิม (ตร.ม., 0=ไม่รื้อ)</span>
-              <button type="button" class="btn btn-light btn-sm" style="padding:1px 7px;font-size:13px;" onclick="fillDemoAreaFromRoad()">📐 เท่ากับถนน (W×L)</button>
+              <button type="button" class="btn btn-light btn-sm" style="padding:1px 7px;font-size:13px;" onclick="fillDemoAreaFromDitch('conc')">📐 ตามแนวราง</button>
             </label>
             <input type="number" step="1" id="demoConcArea" value="0" oninput="recalcAll()">
           </div>
@@ -4484,6 +4484,38 @@
           <div class="field field-wide" style="grid-column: span 3;">
             <label>สรุปผลการคำนวณงานรื้อถนนคอนกรีตเดิม</label>
             <input type="text" id="demoSummaryReadonly" readonly style="background:#fef2f2;color:#991b1b;font-weight:700;" value="ไม่รื้อถนนคอนกรีตเดิม (0.00 ตร.ม.)">
+          </div>
+        </div>
+
+        <div style="font-weight:700;color:#1e293b;margin:16px 0 8px;padding-top:12px;border-top:1.5px dashed #fca5a5;">2) งานรื้อถนนลาดยางเดิม (ขุดรื้อผิวทางแอสฟัลท์ติก / ลาดยางเดิม · เกณฑ์ 2569 / เครื่องจักร)</div>
+        <div class="grid-4">
+          <div class="field">
+            <label style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span>พื้นที่รื้อถนนลาดยางเดิม (ตร.ม., 0=ไม่รื้อ)</span>
+              <button type="button" class="btn btn-light btn-sm" style="padding:1px 7px;font-size:13px;" onclick="fillDemoAreaFromDitch('ac')">📐 ตามแนวราง</button>
+            </label>
+            <input type="number" step="1" id="demoAcArea" value="0" oninput="recalcAll()">
+          </div>
+          <div class="field">
+            <label>ความหนาผิวลาดยางเดิม (ม.)</label>
+            <input type="number" step="0.01" id="demoAcT" value="0.05" oninput="recalcAll()">
+          </div>
+          <div class="field field-wide">
+            <label>รูปแบบและเกณฑ์คิดราคางานรื้อถนนลาดยางเดิม</label>
+            <select id="demoAcMode" onchange="recalcAll()">
+              <option value="scar_ac" selected>ขุดรื้อผิวทางลาดยางเดิม (AC) หนา 5 ซม. — เกณฑ์ 2569 (11.16 บ./ตร.ม. ปรับตามน้ำมัน)</option>
+              <option value="mech_ac_haul">ขุดรื้อผิวทางลาดยางเดิมด้วยเครื่องจักร พร้อมตักขนทิ้ง (คิดตามความหนา + ระยะขนทิ้ง)</option>
+              <option value="v809_ac_haul">รื้อถอนผิวทางลาดยางเดิม (รื้อขนไปทิ้ง · 45 บ./ตร.ม.)</option>
+              <option value="v809_ac_pile">รื้อถอนผิวทางลาดยางเดิม (รื้อกอง · 30 บ./ตร.ม.)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ระยะขนทิ้งเศษลาดยาง (กม. · เฉพาะโหมดเครื่องจักร)</label>
+            <input type="number" step="1" id="demoAcHaulKm" value="5" oninput="recalcAll()">
+          </div>
+          <div class="field field-wide" style="grid-column: span 3;">
+            <label>สรุปผลการคำนวณงานรื้อถนนลาดยางเดิม</label>
+            <input type="text" id="demoAcSummaryReadonly" readonly style="background:#f8fafc;color:#1e293b;font-weight:700;" value="ไม่รื้อถนนลาดยางเดิม (0.00 ตร.ม.)">
           </div>
         </div>
       </div>
@@ -5869,8 +5901,6 @@ function getAppPassword() {
 
 function checkLockState() {
   const overlay = document.getElementById('lockOverlay');
-  if (overlay) overlay.classList.add('hidden');
-  return;
   if (!overlay) return;
   let unlocked = false;
   try { unlocked = sessionStorage.getItem('road_est_unlocked_v14') === '1'; } catch(e) {}
@@ -6575,6 +6605,21 @@ function mergeMissingLaborV809(savedList) {
   return DEFAULT_LABOR_V809.map(def => byId[def.id] ? { ...def, ...byId[def.id] } : JSON.parse(JSON.stringify(def)));
 }
 
+function fillDemoAreaFromDitch(kind) {
+  const uL = getNum('drUditchLen', getNum('uditchLen', 0));
+  const vL = getNum('drVditchLen', getNum('vditchLen', 0));
+  const tL = getNum('trapDitchLen', 0);
+  const cL = getNum('curbGutterLen', 0);
+  const sz = getStr('uditchSize', '0.40x0.50').split('x');
+  const uW = parseFloat(sz[0]) || 0.40;
+  const thk = getDitchThicknesses(uW);
+  const padW = round2(uW + 2 * thk.tWall + 0.20);
+  const area = round2(uL * padW + vL * 1.10 + tL * 1.70 + cL * 0.60);
+  const targetId = kind === 'ac' ? 'demoAcArea' : 'demoConcArea';
+  const el = document.getElementById(targetId);
+  if (el) { el.value = area > 0 ? area : 0; recalcAll(); }
+}
+
 function fillDemoAreaFromRoad() {
   if (!lastState || !lastState.areaSurface) return;
   const el = document.getElementById('demoConcArea');
@@ -6845,12 +6890,24 @@ function resetDefaultMaterials() {
 
 function getDefaultBoq(roadType) {
   return [
+    { id: 'demoConc',   name: 'งานรื้อถนนคอนกรีตเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+    { id: 'demoAc',     name: 'งานรื้อถนนลาดยางเดิม', unit: 'ตร.ม.', autoKey: 'demoAc',   qtyOverride: null, customPrice: null, enabled: true, note: '' },
     { id: 'uditch',     name: 'งานรางระบายน้ำ ค.ส.ล. รูปตัวยู (U-Ditch)', unit: 'ม.', autoKey: 'uditch', qtyOverride: null, customPrice: null, enabled: true, note: '' },
     { id: 'vditch',     name: 'งานรางระบายน้ำ ค.ส.ล. รูปตัววี (V-Ditch)', unit: 'ม.', autoKey: 'vditch', qtyOverride: null, customPrice: null, enabled: true, note: '' },
     { id: 'trapDitch',  name: 'งานรางระบายน้ำ ค.ส.ล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch)', unit: 'ม.', autoKey: 'trapDitch', qtyOverride: null, customPrice: null, enabled: true, note: '' },
     { id: 'curbGutter', name: 'งานคันหินและรางน้ำตื้น ค.ส.ล. (Curb & Gutter)', unit: 'ม.', autoKey: 'curbGutter', qtyOverride: null, customPrice: null, enabled: true, note: '' },
     { id: 'test',       name: 'ค่างานทดสอบวัสดุ (งานรางระบายน้ำ ค.ส.ล.)', unit: 'งาน', autoKey: 'test', qtyOverride: 1, customPrice: null, enabled: true, note: '' }
   ];
+}
+
+function ensureDemoBoqItems(list) {
+  if (!Array.isArray(list)) return getDefaultBoq('drainage');
+  const hasConc = list.some(x => x && (x.id === 'demoConc' || x.autoKey === 'demoConc'));
+  const hasAc   = list.some(x => x && (x.id === 'demoAc'   || x.autoKey === 'demoAc'));
+  const toPrepend = [];
+  if (!hasConc) toPrepend.push({ id: 'demoConc', name: 'งานรื้อถนนคอนกรีตเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true, note: '' });
+  if (!hasAc)   toPrepend.push({ id: 'demoAc',   name: 'งานรื้อถนนลาดยางเดิม',   unit: 'ตร.ม.', autoKey: 'demoAc',   qtyOverride: null, customPrice: null, enabled: true, note: '' });
+  return toPrepend.length ? toPrepend.concat(list) : list;
 }
 
 let BOQ_ITEMS = getDefaultBoq('drainage');
@@ -8013,13 +8070,55 @@ function recalcAll() {
     }
     uc.demoConc = { val: demoRateSqm, desc: demoDesc, boqLabel: demoBoqLbl };
     const demoTotCost = round2(demoConcArea * demoRateSqm);
-    const demoHintEl = document.getElementById('demoConcSumHint');
-    if (demoHintEl) demoHintEl.textContent = demoConcArea > 0 ? `${fmt(demoConcArea)} ตร.ม. (${fmt(demoTotCost)} บ.) ▾` : 'ไม่รื้อ (0.00 ตร.ม.) ▾';
     const demoRoEl = document.getElementById('demoSummaryReadonly');
     if (demoRoEl) {
       demoRoEl.value = demoConcArea > 0
         ? `พื้นที่รื้อ ${fmt(demoConcArea)} ตร.ม. (ปริมาตร ≈ ${fmt(demoVolCum)} ลบ.ม.) × ${fmt(demoRateSqm)} บ./ตร.ม. = ค่างานต้นทุน ${fmt(demoTotCost)} บาท`
         : `ไม่รื้อถนนคอนกรีตเดิม (0.00 ตร.ม.) — อัตราต่อหน่วยปัจจุบัน ${fmt(demoRateSqm)} บ./ตร.ม.`;
+    }
+
+    // งานรื้อถนนลาดยางเดิม (เกณฑ์ 2569 / เครื่องจักร / ว 809)
+    const demoAcArea = getNum('demoAcArea', 0);
+    const demoAcT = Math.max(0.02, getNum('demoAcT', 0.05));
+    const demoAcMode = getStr('demoAcMode', 'scar_ac');
+    const demoAcHaulKm = Math.max(0, getNum('demoAcHaulKm', 5));
+    const demoAcVolCum = round2(demoAcArea * demoAcT);
+    let demoAcRate = op.scarAC, demoAcDesc = '', demoAcBoqLbl = '';
+    if (demoAcMode === 'mech_ac_haul') {
+      const ripSqm = round2(op.scarAC * (demoAcT / 0.05));
+      const expAcVol = round4(demoAcT * 1.40);
+      const loadAcSqm = round2(expAcVol * op.soilDig);
+      const haulAcSqm = round2(expAcVol * getTransportRate(demoAcHaulKm, 'truck10', fuel));
+      demoAcRate = round2(ripSqm + loadAcSqm + haulAcSqm);
+      demoAcDesc = `รื้อผิวลาดยางด้วยเครื่องจักร (หนา ${demoAcT.toFixed(2)} ม., ขยาย 1.40 = ${expAcVol.toFixed(4)} ลบ.ม./ตร.ม.): ขุดรื้อ ${fmt(ripSqm)} + ตัก ${fmt(loadAcSqm)} + ขนทิ้ง ${demoAcHaulKm} กม. ${fmt(haulAcSqm)} = ${fmt(demoAcRate)} บ./ตร.ม.`;
+      demoAcBoqLbl = `งานรื้อถนนลาดยางเดิม หนา ${demoAcT.toFixed(2)} ม. พร้อมขนทิ้ง (${demoAcHaulKm} กม.)`;
+    } else if (demoAcMode === 'v809_ac_haul') {
+      demoAcRate = 45;
+      demoAcDesc = `รื้อถอนผิวทางลาดยางเดิม (รื้อขนไปทิ้ง) = 45.00 บ./ตร.ม.`;
+      demoAcBoqLbl = `งานรื้อถนนลาดยางเดิม (รื้อขนไปทิ้ง)`;
+    } else if (demoAcMode === 'v809_ac_pile') {
+      demoAcRate = 30;
+      demoAcDesc = `รื้อถอนผิวทางลาดยางเดิม (รื้อกอง) = 30.00 บ./ตร.ม.`;
+      demoAcBoqLbl = `งานรื้อถนนลาดยางเดิม (รื้อกอง)`;
+    } else {
+      demoAcRate = op.scarAC;
+      demoAcDesc = `เกณฑ์ 2569: ขุดรื้อผิวทางลาดยางเดิม (AC) หนา 5 ซม. (ค่าดำเนินการ+ค่าเสื่อม = ${fmt(op.scarAC)} บ./ตร.ม.)`;
+      demoAcBoqLbl = `งานรื้อถนนลาดยางเดิม (AC) หนา 0.05 ม.`;
+    }
+    uc.demoAc = { val: demoAcRate, desc: demoAcDesc, boqLabel: demoAcBoqLbl };
+    const demoAcTotCost = round2(demoAcArea * demoAcRate);
+    const demoAcRoEl = document.getElementById('demoAcSummaryReadonly');
+    if (demoAcRoEl) {
+      demoAcRoEl.value = demoAcArea > 0
+        ? `พื้นที่รื้อ ${fmt(demoAcArea)} ตร.ม. (ปริมาตร ≈ ${fmt(demoAcVolCum)} ลบ.ม.) × ${fmt(demoAcRate)} บ./ตร.ม. = ค่างานต้นทุน ${fmt(demoAcTotCost)} บาท`
+        : `ไม่รื้อถนนลาดยางเดิม (0.00 ตร.ม.) — อัตราต่อหน่วยปัจจุบัน ${fmt(demoAcRate)} บ./ตร.ม.`;
+    }
+    const demoHintEl = document.getElementById('demoConcSumHint');
+    if (demoHintEl) {
+      const parts = [];
+      if (demoConcArea > 0) parts.push(`คอนกรีต ${fmt(demoConcArea)} ตร.ม.`);
+      if (demoAcArea > 0) parts.push(`ลาดยาง ${fmt(demoAcArea)} ตร.ม.`);
+      demoHintEl.textContent = parts.length ? `${parts.join(' · ')} (${fmt(round2(demoTotCost + demoAcTotCost))} บ.) ▾` : 'ไม่รื้อ (0.00 ตร.ม.) ▾';
     }
 
     uc.grade = { val: gSel.val, desc: gSel.desc, boqLabel: gSel.label };
@@ -8931,6 +9030,7 @@ function recalcAll() {
 
     const autoQty = {
       demoConc: demoConcArea,
+    demoAc: demoAcArea,
       grade: gradeMode === 'none' ? 0 : areaGrade,
       sand: sandMode === 'none' ? 0 : volSand,
       concrete: areaSurface,
@@ -8966,7 +9066,7 @@ function recalcAll() {
     };
 
     renderQTO(CURRENT_ROAD_TYPE, {
-      W, L, T, sandT, shW, areaGrade, volSand, areaSurface, panelW, panelL, demoConcArea, demoConcT, demoVolCum,
+      W, L, T, sandT, shW, areaGrade, volSand, areaSurface, panelW, panelL, demoConcArea, demoConcT, demoVolCum, demoAcArea, demoAcT, demoAcVolCum,
       expSpace, expCount, expLenTotal, contSpace, contCount, contLenTotal, longLenTotal, volShoulderConc,
       acSurfaceType, acThickCm, acBaseT, acSubbaseT, acSoilCemT, acVolBase, acVolSubbase, acVolSoilCem, acRecycleArea, acShoulderSqm, acVolShoulder, acMarkingArea,
       earthTopW, earthBotW, earthFillH, earthSlope, earthClearArea, earthFillVol, earthLaterT, earthLaterVol,
@@ -8974,6 +9074,7 @@ function recalcAll() {
     });
 
     // 5) BOQ (ปร.1) & Factor F
+    BOQ_ITEMS = ensureDemoBoqItems(BOQ_ITEMS);
     let directTotal = 0;
     const computedRows = BOQ_ITEMS.map(item => {
       if (item.enabled === undefined) item.enabled = true;
@@ -9185,6 +9286,12 @@ function renderQTO(type, q) {
   let totDig = 0, totSand = 0, totLean = 0, totConc = 0, totSteel = 0, totForm = 0;
 
   const _qThk = getDitchThicknesses();
+  if ((q.demoConcArea || 0) > 0) {
+    rows.push([String(rNo++), 'งานรื้อถนนคอนกรีตเดิม', `หนาเดิม ${(q.demoConcT||0.15).toFixed(2)} ม. (ปริมาตร ≈ ${fmt(q.demoVolCum||0)} ลบ.ม.)`, fmt(q.demoConcArea), 'ตร.ม.']);
+  }
+  if ((q.demoAcArea || 0) > 0) {
+    rows.push([String(rNo++), 'งานรื้อถนนลาดยางเดิม', `หนาเดิม ${(q.demoAcT||0.05).toFixed(2)} ม. (ปริมาตร ≈ ${fmt(q.demoAcVolCum||0)} ลบ.ม.)`, fmt(q.demoAcArea), 'ตร.ม.']);
+  }
   if (_uL > 0) {
     const det = window.LAST_DRAIN_DITCH_DETAIL && window.LAST_DRAIN_DITCH_DETAIL['u_' + _uSz];
     rows.push([String(rNo++), `งานรางระบายน้ำ ค.ส.ล. รูปตัวยู (U-Ditch ${_uSz} ม.)`, `ผนัง ${_qThk.tWall.toFixed(2)} ม. · พื้น ${_qThk.tBase.toFixed(2)} ม. · ${_covLbl}${_covMode==='precast'?' (หนา '+_qThk.tCover.toFixed(2)+' ม.)':''}`, fmt(_uL), 'ม.']);
@@ -9300,6 +9407,8 @@ function renderUnitCost(uc) {
   const covMode = getStr('uditchCoverMode', 'precast');
   const covTxt = covMode === 'open' ? 'แบบเปิดโล่ง' : (covMode === 'steel' ? 'พร้อมฝาตะแกรงเหล็ก' : 'พร้อมฝาปิด ค.ส.ล.');
   const list = [
+    [uc.demoConc && uc.demoConc.boqLabel ? uc.demoConc.boqLabel : 'งานรื้อถนนคอนกรีตเดิม', uc.demoConc, 'ตร.ม.'],
+    [uc.demoAc && uc.demoAc.boqLabel ? uc.demoAc.boqLabel : 'งานรื้อถนนลาดยางเดิม', uc.demoAc, 'ตร.ม.'],
     [`งานรางระบายน้ำ ค.ส.ล. รูปตัวยู ขนาด ${udSz} ม. ${covTxt}`, uc.uditch, 'ม.'],
     ['งานรางระบายน้ำ ค.ส.ล. รูปตัววี (V-Ditch)', uc.vditch, 'ม.'],
     ['งานรางระบายน้ำ ค.ส.ล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch)', uc.trapDitch, 'ม.'],
@@ -10070,9 +10179,9 @@ function applyData(data, keepTabId) {
     if (mt) mt.innerHTML = '';
   }
   if (Array.isArray(data.boq) && data.boq.length > 0) {
-    const allowedAuto = new Set(['uditch', 'vditch', 'trapDitch', 'curbGutter', 'test', null, undefined, '']);
+    const allowedAuto = new Set(['demoConc', 'demoAc', 'uditch', 'vditch', 'trapDitch', 'curbGutter', 'test', null, undefined, '']);
     const cleaned = data.boq.filter(x => x && (x.customPrice !== null || allowedAuto.has(x.autoKey)));
-    BOQ_ITEMS = cleaned.length > 0 ? cleaned : getDefaultBoq('drainage');
+    BOQ_ITEMS = cleaned.length > 0 ? ensureDemoBoqItems(cleaned) : getDefaultBoq('drainage');
   } else {
     BOQ_ITEMS = getDefaultBoq('drainage');
   }
